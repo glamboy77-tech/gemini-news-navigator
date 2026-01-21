@@ -6,11 +6,20 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+# Explicit permissions so the workflow can push to gh-pages
+permissions:
+  contents: write
+  pages: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          # ensure the checkout action leaves credentials for subsequent pushes
+          persist-credentials: true
       - name: Use Node.js
         uses: actions/setup-node@v4
         with:
