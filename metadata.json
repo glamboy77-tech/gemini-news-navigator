@@ -1,0 +1,5 @@
+{
+  "name": "Gemini News Navigator",
+  "description": "A high-performance news bot powered by Gemini 3 Flash, featuring real-time Google Search grounding to deliver the latest global news and summaries.",
+  "requestFramePermissions": []
+}
